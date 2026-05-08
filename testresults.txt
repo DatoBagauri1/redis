@@ -1,0 +1,42 @@
+Delay Task View
+Start delay_print_task in the background.
+
+POST /api/delay-task/
+HTTP 200 OK
+Allow: OPTIONS, POST
+Content-Type: application/json
+Vary: Accept
+
+{
+    "message": "Task started successfully",
+    "task": "delay_print_task"
+}
+
+
+[tasks]
+  . tasks_app.tasks.delay_print_task
+  . tasks_app.tasks.email_simulation_task
+  . tasks_app.tasks.login_notification_task
+
+[2026-05-08 22:32:27,665: INFO/MainProcess] Connected to redis://default:**@turntable.proxy.rlwy.net:24774//
+[2026-05-08 22:32:29,034: INFO/MainProcess] mingle: searching for neighbors
+[2026-05-08 22:32:36,714: INFO/MainProcess] mingle: all alone
+[2026-05-08 22:32:44,503: INFO/MainProcess] celery@Baga ready.
+[2026-05-08 22:34:12,570: INFO/MainProcess] Task tasks_app.tasks.delay_print_task[b876e7f7-5340-497a-8aec-98a0eb6c99ca] received
+[2026-05-08 22:34:22,572: WARNING/MainProcess] Delay task finished. Text: Hello background task
+[2026-05-08 22:34:24,294: INFO/MainProcess] Task tasks_app.tasks.delay_print_task[b876e7f7-5340-497a-8aec-98a0eb6c99ca] succeeded in 11.718999999924563s: 'Printed after delay: Hello background task'
+
+
+POST /api/email-task/
+HTTP 200 OK
+Allow: OPTIONS, POST
+Content-Type: application/json
+Vary: Accept
+
+{
+    "message": "Task started successfully",
+    "task": "email_simulation_task"
+}
+
+[2026-05-08 22:35:19,222: WARNING/MainProcess] Email successfully sent to test@example.com
+[2026-05-08 22:35:19,838: INFO/MainProcess] Task tasks_app.tasks.email_simulation_task[de92524a-cb3b-41e1-aa64-7e96afb6ea35] succeeded in 0.6099999999860302s: 'Email successfully sent to test@example.com'
